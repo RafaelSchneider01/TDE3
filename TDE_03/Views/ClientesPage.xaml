@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TDE_03.ViewModels"
+             xmlns:models="clr-namespace:TDE_03.Models"
+             x:Class="TDE_03.Views.ClientesPage"
+             x:Name="PageRoot"
+             x:DataType="vm:ClientesViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Mensagens de Validação / Sucesso -->
+            <Border IsVisible="{Binding HasError}"
+                    BackgroundColor="#FEE2E2"
+                    Stroke="#EF4444"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 10">
+                <Label Text="{Binding ErrorMessage}" TextColor="#991B1B" FontSize="13" />
+            </Border>
+
+            <Border IsVisible="{Binding HasSuccess}"
+                    BackgroundColor="#DCFCE7"
+                    Stroke="#22C55E"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 10">
+                <Label Text="{Binding SuccessMessage}" TextColor="#166534" FontSize="13" />
+            </Border>
+
+            <!-- Formulário de Cliente -->
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Dados do Cliente"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B" />
+
+                    <Label Text="Nome *" FontSize="12" TextColor="#475569" />
+                    <Entry Placeholder="Nome completo (máx. 50)"
+                           Text="{Binding Nome}"
+                           MaxLength="50"
+                           TextColor="#1E293B" />
+
+                    <Label Text="RG *" FontSize="12" TextColor="#475569" />
+                    <Entry Placeholder="Apenas números (até 10 dígitos)"
+                           Text="{Binding RgText}"
+                           Keyboard="Numeric"
+                           MaxLength="10"
+                           TextColor="#1E293B" />
+
+                    <Label Text="Telefone *" FontSize="12" TextColor="#475569" />
+                    <Entry Placeholder="(00) 00000-0000"
+                           Text="{Binding Telefone}"
+                           Keyboard="Telephone"
+                           MaxLength="14"
+                           TextColor="#1E293B" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Button Grid.Column="0"
+                                Text="{Binding SaveButtonText}"
+                                Command="{Binding SaveClienteCommand}"
+                                BackgroundColor="#512BD4"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="10" />
+                        <Button Grid.Column="1"
+                                Text="Limpar"
+                                Command="{Binding ClearFormCommand}"
+                                BackgroundColor="#E2E8F0"
+                                TextColor="#334155"
+                                CornerRadius="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Busca -->
+            <SearchBar Placeholder="Buscar por nome, RG ou telefone..."
+                       Text="{Binding SearchText}"
+                       BackgroundColor="White"
+                       TextColor="#1E293B" />
+
+            <Label Text="Clientes Cadastrados"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+
+            <!-- Lista de Clientes -->
+            <CollectionView ItemsSource="{Binding Clientes}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum cliente cadastrado."
+                           HorizontalOptions="Center"
+                           TextColor="#64748B"
+                           Margin="0,16" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Cliente">
+                        <Border BackgroundColor="White"
+                                Stroke="#E2E8F0"
+                                Margin="0,0,0,10"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Nome}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#1E293B" />
+                                    <Label Text="{Binding CodigoCliente, StringFormat='Código: {0}'}"
+                                           FontSize="12"
+                                           TextColor="#64748B" />
+                                    <Label Text="{Binding RG, StringFormat='RG: {0}'}"
+                                           FontSize="12"
+                                           TextColor="#475569" />
+                                    <Label Text="{Binding Telefone, StringFormat='Tel: {0}'}"
+                                           FontSize="12"
+                                           TextColor="#475569" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Button Text="Editar"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.EditClienteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#EEF2FF"
+                                            TextColor="#4338CA"
+                                            FontSize="12"
+                                            HeightRequest="34"
+                                            Padding="12,0"
+                                            CornerRadius="8" />
+                                    <Button Text="Excluir"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteClienteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#FEE2E2"
+                                            TextColor="#B91C1C"
+                                            FontSize="12"
+                                            HeightRequest="34"
+                                            Padding="12,0"
+                                            CornerRadius="8" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

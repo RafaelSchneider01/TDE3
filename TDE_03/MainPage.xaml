@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TDE_03.ViewModels"
+             x:Class="TDE_03.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            
+
+            <!-- Resumo do Banco -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="White" Stroke="#E2E8F0" Padding="14" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Clientes" FontSize="12" TextColor="#64748B" />
+                        <Label Text="{Binding TotalClientes}" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="White" Stroke="#E2E8F0" Padding="14" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Produtos" FontSize="12" TextColor="#64748B" />
+                        <Label Text="{Binding TotalProdutos}" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="White" Stroke="#E2E8F0" Padding="14" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Compras" FontSize="12" TextColor="#64748B" />
+                        <Label Text="{Binding TotalCompras}" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" Stroke="#E2E8F0" Padding="14" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Itens de Compra" FontSize="12" TextColor="#64748B" />
+                        <Label Text="{Binding TotalItens}" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Menu Principal"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"
+                   Margin="0,4,0,0" />
+
+            <!-- Botões do Menu -->
+            <Button Text="Cadastro de Clientes"
+                    Command="{Binding GoToClientesCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="54"
+                    CornerRadius="12" />
+
+            <Button Text="Cadastro de Produtos"
+                    Command="{Binding GoToProdutosCommand}"
+                    BackgroundColor="#0F766E"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="54"
+                    CornerRadius="12" />
+
+            <Button Text="Compras e Itens"
+                    Command="{Binding GoToComprasCommand}"
+                    BackgroundColor="#1D4ED8"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="54"
+                    CornerRadius="12" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

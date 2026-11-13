@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TDE_03.ViewModels"
+             xmlns:models="clr-namespace:TDE_03.Models"
+             x:Class="TDE_03.Views.ComprasPage"
+             x:Name="PageRoot"
+             x:DataType="vm:ComprasViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Mensagens de Validação / Sucesso -->
+            <Border IsVisible="{Binding HasError}"
+                    BackgroundColor="#FEE2E2"
+                    Stroke="#EF4444"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 10">
+                <Label Text="{Binding ErrorMessage}" TextColor="#991B1B" FontSize="13" />
+            </Border>
+
+            <Border IsVisible="{Binding HasSuccess}"
+                    BackgroundColor="#DCFCE7"
+                    Stroke="#22C55E"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 10">
+                <Label Text="{Binding SuccessMessage}" TextColor="#166534" FontSize="13" />
+            </Border>
+
+            <!-- Passo 1: Adicionar Itens -->
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="1. Adicionar Itens à Compra"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B" />
+
+                    <Label Text="Produto *" FontSize="12" TextColor="#475569" />
+                    <Picker Title="Selecione um produto"
+                            ItemsSource="{Binding Produtos}"
+                            ItemDisplayBinding="{Binding DisplayText}"
+                            SelectedItem="{Binding SelectedProduto}"
+                            IsEnabled="{Binding CanSelectItemProduto}"
+                            TextColor="#1E293B" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Quantidade *" FontSize="12" TextColor="#475569" />
+                            <Entry Placeholder="1"
+                                   Text="{Binding QuantidadeText}"
+                                   Keyboard="Numeric"
+                                   TextColor="#1E293B" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label Text="Valor Parcial" FontSize="12" TextColor="#475569" />
+                            <Label Text="{Binding ValorParcialPreview, StringFormat='{0:C2}'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F766E" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Button Grid.Column="0"
+                                Text="{Binding SaveItemButtonText}"
+                                Command="{Binding SaveItemCommand}"
+                                BackgroundColor="#0F766E"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="10" />
+                        <Button Grid.Column="1"
+                                Text="Limpar"
+                                Command="{Binding ClearItemFormCommand}"
+                                BackgroundColor="#E2E8F0"
+                                TextColor="#334155"
+                                CornerRadius="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Carrinho / Itens da Compra -->
+            <Grid ColumnDefinitions="*,Auto" Padding="2,0">
+                <Label Grid.Column="0"
+                       Text="Itens Adicionados"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="{Binding ValorTotalPreview, StringFormat='Total: {0:C2}'}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#1D4ED8"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <CollectionView ItemsSource="{Binding ItensCompra}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhum item adicionado ainda."
+                           HorizontalOptions="Center"
+                           TextColor="#64748B"
+                           Margin="0,8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ItemCompra">
+                        <Border BackgroundColor="White"
+                                Stroke="#E2E8F0"
+                                Margin="0,0,0,8"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding ProdutoNome}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#1E293B" />
+                                    <Label Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}"
+                                           FontSize="12"
+                                           TextColor="#475569" />
+                                    <Label Text="{Binding ValorParcial, StringFormat='Subtotal: {0:C2}'}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#0F766E" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Button Text="Editar"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.EditItemCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#CCFBF1"
+                                            TextColor="#0F766E"
+                                            FontSize="12"
+                                            HeightRequest="32"
+                                            Padding="12,0"
+                                            CornerRadius="8" />
+                                    <Button Text="Excluir"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteItemCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#FEE2E2"
+                                            TextColor="#B91C1C"
+                                            FontSize="12"
+                                            HeightRequest="32"
+                                            Padding="12,0"
+                                            CornerRadius="8" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Passo 2: Dados do Cliente / Finalizar Compra -->
+            <Border BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding CompraHeaderText}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1E293B" />
+
+                    <Label Text="Cliente *" FontSize="12" TextColor="#475569" />
+                    <Picker Title="Selecione um cliente"
+                            ItemsSource="{Binding Clientes}"
+                            ItemDisplayBinding="{Binding DisplayText}"
+                            SelectedItem="{Binding SelectedCliente}"
+                            TextColor="#1E293B" />
+
+                    <Label Text="Data da Compra *" FontSize="12" TextColor="#475569" />
+                    <DatePicker Date="{Binding DataCompra}"
+                                Format="dd/MM/yyyy"
+                                TextColor="#1E293B" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Button Grid.Column="0"
+                                Text="{Binding SaveCompraButtonText}"
+                                Command="{Binding SaveCompraCommand}"
+                                BackgroundColor="#1D4ED8"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="10" />
+                        <Button Grid.Column="1"
+                                Text="Cancelar"
+                                Command="{Binding ClearCompraFormCommand}"
+                                BackgroundColor="#E2E8F0"
+                                TextColor="#334155"
+                                CornerRadius="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Lista de Compras Realizadas -->
+            <Label Text="Compras Realizadas"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B" />
+
+            <CollectionView ItemsSource="{Binding Compras}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhuma compra realizada."
+                           HorizontalOptions="Center"
+                           TextColor="#64748B"
+                           Margin="0,12" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Compra">
+                        <Border BackgroundColor="White"
+                                Stroke="#E2E8F0"
+                                Margin="0,0,0,10"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding CodigoCompra, StringFormat='Compra #{0}'}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#1E293B" />
+                                        <Label Text="{Binding ClienteNome, StringFormat='Cliente: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#475569" />
+                                        <Label Text="{Binding DataFormatada, StringFormat='Data: {0}'}"
+                                               FontSize="12"
+                                               TextColor="#64748B" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding ValorTotal, StringFormat='{0:C2}'}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#1D4ED8"
+                                           VerticalOptions="Center" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Grid.Column="0"
+                                            Text="Editar"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.EditCompraCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#EEF2FF"
+                                            TextColor="#4338CA"
+                                            FontSize="12"
+                                            HeightRequest="34"
+                                            CornerRadius="8" />
+                                    <Button Grid.Column="1"
+                                            Text="Excluir"
+                                            x:DataType="{x:Null}"
+                                            Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteCompraCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#FEE2E2"
+                                            TextColor="#B91C1C"
+                                            FontSize="12"
+                                            HeightRequest="34"
+                                            CornerRadius="8" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
